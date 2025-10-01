@@ -1,0 +1,181 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              🎯 SISTEMA DE CONTROLE DE PONTO ELETRÔNICO 🎯                  ║
+║                                                                              ║
+║                      Bem-vindo ao Sistema de Batida!                        ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📋 PRÉ-REQUISITOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Docker Desktop instalado e rodando
+✅ Portas livres: 3007 (Frontend), 8007 (Backend), 5433 (Database)
+
+
+🚀 INSTRUÇÕES DE INICIALIZAÇÃO (Windows)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASSO 1: Abra o PowerShell ou CMD nesta pasta
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+cd C:\Users\Vinih\coder\sistema_batida
+
+
+PASSO 2: Inicie os containers Docker
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+docker-compose up --build
+
+⏳ Aguarde até ver as mensagens:
+   - "batida_backend | Starting development server at http://0.0.0.0:8007/"
+   - "batida_frontend | VITE ready in XXX ms"
+
+
+PASSO 3: Abra UM NOVO terminal e execute
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+docker exec batida_backend python manage.py makemigrations
+docker exec batida_backend python manage.py migrate
+docker exec batida_backend python manage.py seed_data
+
+
+PASSO 4: Acesse o sistema
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🌐 Frontend: http://localhost:3007
+
+Use qualquer uma destas credenciais:
+
+┌─────────────┬──────────┬───────────┬───────────────────────────────┐
+│ Tipo        │ Username │ Senha     │ Descrição                     │
+├─────────────┼──────────┼───────────┼───────────────────────────────┤
+│ Funcionário │ func1    │ admin123  │ João Silva (4 batidas hoje)   │
+│ Funcionário │ func2    │ admin123  │ Maria Santos (1 batida hoje)  │
+│ Funcionário │ func3    │ admin123  │ Pedro Oliveira (3 batidas)    │
+│ Gestor      │ gestor1  │ admin123  │ Carlos Silva (Gerencia equipe)│
+│ Admin       │ admin    │ admin123  │ Acesso total ao sistema       │
+└─────────────┴──────────┴───────────┴───────────────────────────────┘
+
+
+📱 TESTE O SISTEMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+COMO FUNCIONÁRIO (func1):
+1. Acesse http://localhost:3007
+2. Login: func1 / admin123
+3. Veja seu saldo de horas no dashboard
+4. Clique em "Bater ponto" para registrar uma batida
+5. Acesse "Espelho de ponto" para ver histórico mensal
+
+COMO GESTOR (gestor1):
+1. Acesse http://localhost:3007
+2. Login: gestor1 / admin123
+3. Veja todos os membros da sua equipe
+4. Acompanhe batidas em tempo real
+5. Filtre pontos por data
+
+
+🛠️ COMANDOS ÚTEIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Parar os containers:
+docker-compose down
+
+# Ver logs em tempo real:
+docker-compose logs -f
+
+# Resetar tudo (APAGA DADOS!):
+docker-compose down -v
+docker-compose up --build
+
+# Acessar admin do Django:
+http://localhost:8007/admin
+(use: admin / admin123)
+
+
+🎨 FUNCIONALIDADES IMPLEMENTADAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Sistema de autenticação JWT
+✅ Hierarquia de usuários (Admin, Gestor, Funcionário)
+✅ Batida de ponto com geolocalização
+✅ Cálculo automático de banco de horas
+✅ Regras de 1 a 4+ batidas por dia
+✅ Dashboard personalizado por perfil
+✅ Espelho de ponto mensal
+✅ Dashboard de gestor (visualiza equipe)
+✅ Solicitação e aprovação de abonos
+✅ Edição de pontos com justificativa (gestor)
+✅ Interface mobile-first responsiva
+✅ Design moderno com Tailwind CSS
+
+
+📚 DOCUMENTAÇÃO COMPLETA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📖 README.md ......................... Visão geral do projeto
+🚀 GUIA_INICIO_RAPIDO.md ............ Início rápido e primeiros passos
+🏗️ ARQUITETURA.md ................... Arquitetura técnica completa
+🛠️ COMANDOS_UTEIS.md ............... Comandos Docker, Django e NPM
+
+
+⚠️ PROBLEMAS COMUNS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "Porta já em uso":
+   → Altere as portas no arquivo .env ou docker-compose.yml
+
+❌ "Erro de conexão com banco":
+   → Aguarde alguns segundos até o PostgreSQL inicializar
+
+❌ Frontend não carrega:
+   → Execute: docker exec -it batida_frontend npm install
+
+❌ "Module not found" no backend:
+   → Execute: docker-compose down && docker-compose up --build
+
+
+🎯 PRÓXIMOS PASSOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ✅ Explorar as 3 interfaces (Funcionário, Gestor, Admin)
+2. ✅ Testar batidas de ponto
+3. ✅ Verificar cálculo automático de horas
+4. ✅ Experimentar filtros de data no espelho
+5. ✅ Testar dashboard do gestor
+6. ✅ Acessar admin Django para configurações avançadas
+
+
+💡 DICAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+• O sistema calcula automaticamente as horas ao bater ponto
+• Gestores podem editar pontos da equipe com justificativa
+• Banco de horas acumula saldo positivo/negativo
+• Interface responsiva funciona em mobile, tablet e desktop
+• Todas as ações são auditadas (quem/quando)
+
+
+🌟 FEATURES FUTURAS (Sugestões)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+□ Geração de PDF para espelho de ponto
+□ Notificações em tempo real
+□ Gestão de férias
+□ Integração com biometria
+□ App mobile nativo
+□ Relatórios gerenciais
+□ Dashboard analytics para admin
+□ Validação de geolocalização por área
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sistema desenvolvido com:
+• Backend: Django 5.0 + Django REST Framework
+• Frontend: React 18 + Vite + Tailwind CSS
+• Database: PostgreSQL 15
+• Containerização: Docker + Docker Compose
+
+Versão: 1.0.0
+Data: 30/09/2025
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎉 Divirta-se explorando o sistema! 🎉

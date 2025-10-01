@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import sys, json; print(json.load(sys.stdin)[''''access''''])\")",
+      "Bash(python:*)",
+      "Bash(docker-compose:*)",
+      "Bash(curl:*)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU5MjgzMDkyLCJpYXQiOjE3NTkyODIxOTIsImp0aSI6IjE5MzdjNTkwNThiNjQ3YTI4MTY1NzFhNjFmMDc3OWZjIiwidXNlcl9pZCI6MX0.yzVJ8J4l77tFqtr1AF0N1UmCCX2TLUcf_5eKXBKhvPU\")",
+      "Bash(docker exec:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
