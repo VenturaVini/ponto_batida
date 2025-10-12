@@ -25,8 +25,8 @@ class Ponto(models.Model):
     data = models.DateField()
     hora = models.TimeField()
     tipo = models.CharField(max_length=20, choices=TIPO_CHOICES)
-    latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
-    longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
+    latitude = models.DecimalField(max_digits=18, decimal_places=15, null=True, blank=True)
+    longitude = models.DecimalField(max_digits=18, decimal_places=15, null=True, blank=True)
     endereco = models.TextField(blank=True, null=True, help_text='Endereço formatado da localização')
 
     # Campos de auditoria

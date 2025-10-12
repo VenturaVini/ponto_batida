@@ -30,7 +30,7 @@ Sistema completo de gestão de ponto eletrônico com hierarquia de usuários, ba
 - Docker Desktop instalado
 - Git
 
-### Instalação
+### Instalação Rápida (Zero Configuração!)
 
 1. **Clone o repositório**
 ```bash
@@ -38,20 +38,23 @@ git clone <seu-repo>
 cd sistema_batida
 ```
 
-2. **Configure as variáveis de ambiente**
-```bash
-# O arquivo .env já existe, ajuste se necessário
-```
-
-3. **Inicie os containers**
+2. **Inicie os containers**
 ```bash
 docker-compose up --build
 ```
 
-4. **Acesse as aplicações**
+**Pronto!** 🎉 O sistema está funcionando com:
+- ✅ Banco de dados criado automaticamente
+- ✅ Migrações aplicadas
+- ✅ Usuários de teste criados
+- ✅ Dados de exemplo populados
+
+3. **Acesse as aplicações**
 - Frontend: http://localhost:3007
 - Backend API: http://localhost:8007
 - Admin Django: http://localhost:8007/admin
+
+> **Nota:** Na primeira execução, o backend aguarda o PostgreSQL ficar pronto, aplica as migrações e popula os dados automaticamente. Isso pode levar ~30 segundos.
 
 ### Comandos Úteis
 
@@ -71,20 +74,17 @@ docker-compose logs -f frontend
 docker exec -it batida_backend sh
 ```
 
-**Criar superusuário:**
+**Recriar banco de dados do zero:**
 ```bash
-docker exec -it batida_backend python manage.py createsuperuser
+docker-compose down -v  # Remove volumes e containers
+docker-compose up --build  # Recria tudo automaticamente
 ```
 
-**Rodar migrações:**
+**Rodar comandos manualmente (se necessário):**
 ```bash
-docker exec -it batida_backend python manage.py migrate
-```
-
-**Limpar tudo e recomeçar:**
-```bash
-docker-compose down -v
-docker-compose up --build
+docker exec batida_backend python manage.py migrate
+docker exec batida_backend python manage.py seed_cargos
+docker exec batida_backend python manage.py seed_data
 ```
 
 ## 🎨 Design
@@ -168,17 +168,17 @@ sistema_batida/
 └── .env
 ```
 
-## 👥 Credenciais Padrão
+## 👥 Credenciais Padrão (Criadas Automaticamente)
 
 **Usuário Admin:**
 - Username: `admin`
-- Senha: `Vini2025`
+- Senha: `admin123`
 
-**Usuários de Teste (após seed_data):**
+**Usuários de Teste:**
 - Gestor: `gestor1` / `admin123`
 - Funcionários: `func1`, `func2`, `func3`, `func4` / `admin123`
 
-**Nota**: Altere as senhas em produção!
+> **🔒 Segurança:** Esses usuários são criados automaticamente apenas para facilitar o desenvolvimento. **ALTERE AS SENHAS EM PRODUÇÃO!**
 
 ## 📝 TODO
 

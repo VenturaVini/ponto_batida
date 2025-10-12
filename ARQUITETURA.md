@@ -125,6 +125,7 @@ backend/
 │       ├── urls.py
 │       └── admin.py
 │
+├── entrypoint.sh              # Script de inicialização automática
 ├── manage.py
 ├── requirements.txt
 └── Dockerfile
@@ -416,8 +417,54 @@ colors: {
 
 ---
 
-**Arquitetura v1.2**
-Última atualização: 30/09/2025 22:35
+**Arquitetura v1.3**
+Última atualização: 12/10/2025 17:45
+
+## 🚀 Inicialização Automática (v1.3)
+
+### Script de Entrypoint (`entrypoint.sh`)
+
+O sistema agora possui um script de inicialização automática que executa na primeira vez que os containers sobem:
+
+```bash
+#!/bin/sh
+# 1. Aguarda PostgreSQL ficar pronto (healthcheck)
+# 2. Aplica migrações automaticamente
+# 3. Coleta arquivos estáticos
+# 4. Verifica se usuários existem
+# 5. Se banco vazio: popula cargos + dados de teste
+# 6. Inicia servidor Django
+```
+
+**Benefícios:**
+- ✅ Zero configuração manual necessária
+- ✅ `docker-compose up --build` e está pronto!
+- ✅ Idempotente (não duplica dados em reinicializações)
+- ✅ Credenciais exibidas nos logs para fácil acesso
+
+**Fluxo de Inicialização:**
+```
+Container Inicia
+    ↓
+Aguarda PostgreSQL (healthcheck)
+    ↓
+Roda migrações
+    ↓
+Coleta estáticos
+    ↓
+Verifica usuários no banco
+    ↓
+┌──────────────────┬──────────────────┐
+│ Banco Vazio      │ Banco Populado   │
+│ (1ª execução)    │ (reinicializações)│
+├──────────────────┼──────────────────┤
+│ seed_cargos      │ Pula seeds       │
+│ seed_data        │                  │
+│ Exibe credenciais│                  │
+└──────────────────┴──────────────────┘
+    ↓
+Inicia Django runserver
+```
 
 ## 🆕 Funcionalidades Recentes (v1.2)
 

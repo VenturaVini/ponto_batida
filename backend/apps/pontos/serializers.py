@@ -35,8 +35,8 @@ class PontoSerializer(serializers.ModelSerializer):
 
 class BaterPontoSerializer(serializers.Serializer):
     """Serializer simplificado para batida de ponto"""
-    latitude = serializers.DecimalField(max_digits=9, decimal_places=6, required=False)
-    longitude = serializers.DecimalField(max_digits=9, decimal_places=6, required=False)
+    latitude = serializers.DecimalField(max_digits=18, decimal_places=15, required=False)
+    longitude = serializers.DecimalField(max_digits=18, decimal_places=15, required=False)
     endereco = serializers.CharField(required=False, allow_blank=True)
 
 

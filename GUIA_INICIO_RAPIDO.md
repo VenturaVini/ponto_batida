@@ -5,7 +5,7 @@
 - Docker Desktop instalado e rodando
 - Git (opcional, se clonar repositório)
 
-## 🐳 Iniciando o Sistema
+## 🐳 Iniciando o Sistema (100% Automático!)
 
 ### 1. Navegue até a pasta do projeto
 
@@ -19,40 +19,30 @@ cd sistema_batida
 docker-compose up --build
 ```
 
-Este comando irá:
-- ✅ Criar o banco de dados PostgreSQL na porta **5433**
-- ✅ Iniciar o backend Django na porta **8007**
-- ✅ Iniciar o frontend React na porta **3007**
+**Pronto! 🎉** O sistema faz TUDO automaticamente:
+- ✅ Cria o banco de dados PostgreSQL na porta **5433**
+- ✅ Aguarda o PostgreSQL ficar pronto
+- ✅ Aplica todas as migrações automaticamente
+- ✅ Popula os cargos (15 cargos hierárquicos)
+- ✅ Cria usuários de teste (admin, gestor, 4 funcionários)
+- ✅ Insere pontos de exemplo
+- ✅ Inicia o backend Django na porta **8007**
+- ✅ Inicia o frontend React na porta **3007**
 
-**Aguarde até ver as mensagens:**
+**Aguarde ~30 segundos até ver:**
 ```
+batida_backend | ✅ Dados iniciais criados!
+batida_backend | 👥 Credenciais de acesso:
+batida_backend |    Admin: admin / admin123
+batida_backend |    Gestor: gestor1 / admin123
+batida_backend | 🚀 Iniciando servidor Django...
 batida_backend | Starting development server at http://0.0.0.0:8007/
 batida_frontend | VITE ready in XXX ms
 ```
 
-### 3. Execute as migrações do banco de dados
+### 3. Pronto para usar!
 
-Em um **novo terminal** (aguarde os containers estarem UP):
-
-```bash
-# Criar as migrações
-docker exec batida_backend python manage.py makemigrations
-
-# Aplicar as migrações
-docker exec batida_backend python manage.py migrate
-```
-
-### 4. Popule o banco com dados de teste
-
-```bash
-docker exec batida_backend python manage.py seed_data
-```
-
-**Ou** crie o superusuário manualmente:
-
-```bash
-docker exec batida_backend python manage.py createsuperuser
-```
+Não precisa rodar **NENHUM** comando adicional. Tudo já está funcionando! 🚀
 
 ## 🌐 Acessando o Sistema
 
@@ -65,18 +55,18 @@ docker exec batida_backend python manage.py createsuperuser
 ### Admin Django
 📍 **http://localhost:8007/admin**
 
-## 👥 Credenciais de Teste
-
-Após executar `seed_data`:
+## 👥 Credenciais de Teste (Criadas Automaticamente)
 
 | Tipo | Username | Senha | Descrição |
 |------|----------|-------|-----------|
-| Admin | `admin` | `Vini2025` | Acesso total ao sistema |
+| Admin | `admin` | `admin123` | Acesso total ao sistema |
 | Gestor | `gestor1` | `admin123` | Carlos Silva - Gerencia equipe |
 | Funcionário | `func1` | `admin123` | João Silva - Batidas de teste |
 | Funcionário | `func2` | `admin123` | Maria Santos - Batidas de teste |
 | Funcionário | `func3` | `admin123` | Pedro Oliveira - Batidas de teste |
 | Funcionário | `func4` | `admin123` | Ana Costa - Sem batidas |
+
+> **🔒 Importante:** Altere as senhas em produção!
 
 ## 📱 Fluxo de Uso
 
@@ -116,7 +106,7 @@ Após executar `seed_data`:
 ### Como Admin:
 
 1. **Login** em http://localhost:3007
-   - Use: `admin` / `Vini2025`
+   - Use: `admin` / `admin123`
 
 2. **Dashboard Administrativo**
    - Visualize saldo de horas
@@ -196,20 +186,23 @@ docker exec -it batida_backend sh
 docker-compose down
 ```
 
-### Limpar tudo e recomeçar:
+### Limpar tudo e recomeçar do zero:
 ```bash
-docker-compose down -v
-docker-compose up --build
+docker-compose down -v  # Remove tudo (volumes + containers)
+docker-compose up --build  # Recria automaticamente!
 ```
 
-### Executar migrações:
+### Rodar comandos manualmente (raramente necessário):
 ```bash
-docker exec -it batida_backend python manage.py migrate
-```
+# Migrações (já rodadas automaticamente no entrypoint)
+docker exec batida_backend python manage.py migrate
 
-### Criar nova migração:
-```bash
-docker exec -it batida_backend python manage.py makemigrations
+# Popular dados (já feito automaticamente)
+docker exec batida_backend python manage.py seed_cargos
+docker exec batida_backend python manage.py seed_data
+
+# Criar nova migração
+docker exec batida_backend python manage.py makemigrations
 ```
 
 ### Acessar Django shell:

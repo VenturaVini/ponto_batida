@@ -43,9 +43,13 @@ class PontoViewSet(viewsets.ModelViewSet):
         import logging
         logger = logging.getLogger(__name__)
 
+        # Log dos dados recebidos
+        logger.info(f'Dados recebidos: {request.data}')
+
         serializer = BaterPontoSerializer(data=request.data)
         if not serializer.is_valid():
             logger.error(f'Erro de validação do serializer: {serializer.errors}')
+            logger.error(f'Dados que falharam: {request.data}')
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
         # Usa timezone local (Brasília)

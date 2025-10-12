@@ -151,8 +151,9 @@ export default function BaterPonto() {
             });
           });
 
-          dadosPonto.latitude = position.coords.latitude;
-          dadosPonto.longitude = position.coords.longitude;
+          // Arredonda para 7 casas decimais (~1cm de precisão)
+          dadosPonto.latitude = parseFloat(position.coords.latitude.toFixed(7));
+          dadosPonto.longitude = parseFloat(position.coords.longitude.toFixed(7));
           dadosPonto.endereco = endereco !== 'Obtendo localização...' ? endereco : '';
         } catch (error) {
           console.log('Erro ao obter localização para ponto:', error);
