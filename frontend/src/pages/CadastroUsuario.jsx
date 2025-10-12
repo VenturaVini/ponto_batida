@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import Layout from '../components/Layout';
-import { User, Save, X } from 'lucide-react';
-import api, { cargosService } from '../services/api';
+import { User, Save, X, ArrowLeft } from 'lucide-react';
+import api, { cargosService, usuariosService } from '../services/api';
 
 export default function CadastroUsuario() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { id } = useParams(); // Para edição
+  const isEditing = !!id;
 
   // Redireciona se não for admin
   useEffect(() => {
@@ -27,7 +29,7 @@ export default function CadastroUsuario() {
 
   const [formData, setFormData] = useState({
     username: '',
-    password: 'admin123', // Senha padrão
+    password: isEditing ? '' : 'admin123', // Senha padrão apenas para novo usuário
     first_name: '',
     last_name: '',
     email: '',
@@ -43,7 +45,38 @@ export default function CadastroUsuario() {
   useEffect(() => {
     loadEquipes();
     loadCargos();
-  }, []);
+    if (isEditing) {
+      loadUsuario();
+    }
+  }, [isEditing]);
+
+  const loadUsuario = async () => {
+    try {
+      setLoading(true);
+      const response = await usuariosService.obter(id);
+      const userData = response.data;
+      
+      setFormData({
+        username: userData.username,
+        password: '', // Não carregar senha
+        first_name: userData.first_name,
+        last_name: userData.last_name,
+        email: userData.email,
+        cpf: userData.cpf,
+        tipo: userData.tipo,
+        cargo: userData.cargo?.id || '',
+        equipe: userData.equipe?.id || '',
+        jornada_semanal: userData.jornada_semanal,
+        trabalha_sabado: userData.trabalha_sabado,
+        data_admissao: userData.data_admissao || new Date().toISOString().split('T')[0],
+      });
+    } catch (error) {
+      console.error('Erro ao carregar usuário:', error);
+      setMessage({ type: 'error', text: 'Erro ao carregar dados do usuário' });
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const loadEquipes = async () => {
     try {
@@ -217,20 +250,23 @@ export default function CadastroUsuario() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Valida se username ou CPF já existem
-    if (usernameStatus.exists === true) {
-      setMessage({ type: 'error', text: 'O username já está em uso. Escolha outro.' });
-      return;
-    }
+    // Para edição, não verifica conflitos se os dados não mudaram
+    if (!isEditing) {
+      // Valida se username ou CPF já existem apenas para novo usuário
+      if (usernameStatus.exists === true) {
+        setMessage({ type: 'error', text: 'O username já está em uso. Escolha outro.' });
+        return;
+      }
 
-    if (cpfStatus.exists === true) {
-      setMessage({ type: 'error', text: 'O CPF já está cadastrado no sistema.' });
-      return;
-    }
+      if (cpfStatus.exists === true) {
+        setMessage({ type: 'error', text: 'O CPF já está cadastrado no sistema.' });
+        return;
+      }
 
-    if (emailStatus.exists === true) {
-      setMessage({ type: 'error', text: 'O e-mail já está cadastrado no sistema.' });
-      return;
+      if (emailStatus.exists === true) {
+        setMessage({ type: 'error', text: 'O e-mail já está cadastrado no sistema.' });
+        return;
+      }
     }
 
     setLoading(true);
@@ -248,39 +284,56 @@ export default function CadastroUsuario() {
         delete dadosEnvio.cargo;
       }
 
-      await api.post('/usuarios/', dadosEnvio);
+      // Remove senha vazia para edição
+      if (isEditing && !dadosEnvio.password) {
+        delete dadosEnvio.password;
+      }
 
-      // Mostra modal de sucesso
-      setShowSuccessModal(true);
+      if (isEditing) {
+        // Atualiza usuário
+        await usuariosService.editar(id, dadosEnvio);
+        setMessage({ type: 'success', text: 'Usuário atualizado com sucesso!' });
+        
+        // Redireciona após 2 segundos
+        setTimeout(() => {
+          navigate('/cadastros/usuarios');
+        }, 2000);
+      } else {
+        // Cria novo usuário
+        await usuariosService.criar(dadosEnvio);
 
-      // Limpa formulário e fecha modal após 3 segundos
-      setTimeout(() => {
-        setShowSuccessModal(false);
-        setFormData({
-          username: '',
-          password: 'admin123',
-          first_name: '',
-          last_name: '',
-          email: '',
-          cpf: '',
-          tipo: 'FUNCIONARIO',
-          cargo: '',
-          equipe: '',
-          jornada_semanal: '40.00',
-          trabalha_sabado: false,
-          data_admissao: new Date().toISOString().split('T')[0],
-        });
-        setUsernameStatus({ checking: false, exists: null, message: '' });
-        setCpfStatus({ checking: false, exists: null, message: '' });
-        setEmailStatus({ checking: false, exists: null, message: '' });
-      }, 3000);
+        // Mostra modal de sucesso
+        setShowSuccessModal(true);
+
+        // Limpa formulário e fecha modal após 3 segundos
+        setTimeout(() => {
+          setShowSuccessModal(false);
+          setFormData({
+            username: '',
+            password: 'admin123',
+            first_name: '',
+            last_name: '',
+            email: '',
+            cpf: '',
+            tipo: 'FUNCIONARIO',
+            cargo: '',
+            equipe: '',
+            jornada_semanal: '40.00',
+            trabalha_sabado: false,
+            data_admissao: new Date().toISOString().split('T')[0],
+          });
+          setUsernameStatus({ checking: false, exists: null, message: '' });
+          setCpfStatus({ checking: false, exists: null, message: '' });
+          setEmailStatus({ checking: false, exists: null, message: '' });
+        }, 3000);
+      }
     } catch (error) {
       const errorMsg =
         error.response?.data?.username?.[0] ||
         error.response?.data?.cpf?.[0] ||
         error.response?.data?.matricula?.[0] ||
         error.response?.data?.detail ||
-        'Erro ao cadastrar usuário';
+        `Erro ao ${isEditing ? 'atualizar' : 'cadastrar'} usuário`;
 
       setMessage({ type: 'error', text: errorMsg });
     } finally {
@@ -289,11 +342,11 @@ export default function CadastroUsuario() {
   };
 
   const handleCancel = () => {
-    navigate('/');
+    navigate('/cadastros');
   };
 
   return (
-    <Layout title="Cadastrar Usuário" showBack>
+    <Layout title={isEditing ? "Editar Usuário" : "Cadastrar Usuário"}>
       {/* Modal de Sucesso */}
       {showSuccessModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
@@ -332,15 +385,26 @@ export default function CadastroUsuario() {
 
       <div className="max-w-2xl mx-auto">
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
-          {/* Ícone e Título */}
+          {/* Header com botão voltar */}
           <div className="flex items-center mb-6">
+            <button
+              onClick={handleCancel}
+              className="p-2 hover:bg-gray-100 rounded-lg transition-colors mr-3"
+            >
+              <ArrowLeft className="w-5 h-5 text-gray-600" />
+            </button>
             <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
               <User className="w-6 h-6 text-primary-700" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">Novo Usuário</h2>
+              <h2 className="text-2xl font-bold text-gray-900">
+                {isEditing ? 'Editar Usuário' : 'Novo Usuário'}
+              </h2>
               <p className="text-sm text-gray-600">
-                Preencha os dados para cadastrar um novo usuário
+                {isEditing 
+                  ? 'Altere os dados necessários do usuário'
+                  : 'Preencha os dados para cadastrar um novo usuário'
+                }
               </p>
             </div>
           </div>
@@ -644,13 +708,35 @@ export default function CadastroUsuario() {
               </div>
             </div>
 
-            {/* Senha Padrão Info */}
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-sm text-blue-800">
-                <strong>Senha padrão:</strong> admin123
-                <br />O usuário poderá alterá-la no primeiro acesso.
-              </p>
-            </div>
+            {/* Senha Padrão Info - apenas para novo usuário */}
+            {!isEditing && (
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <p className="text-sm text-blue-800">
+                  <strong>Senha padrão:</strong> admin123
+                  <br />O usuário poderá alterá-la no primeiro acesso.
+                </p>
+              </div>
+            )}
+
+            {/* Campo de senha para edição */}
+            {isEditing && (
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Nova Senha
+                </label>
+                <input
+                  type="password"
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  placeholder="Deixe em branco para manter a senha atual"
+                />
+                <p className="text-xs text-gray-500 mt-1">
+                  Deixe em branco se não quiser alterar a senha
+                </p>
+              </div>
+            )}
 
             {/* Botões */}
             <div className="flex flex-col sm:flex-row gap-3 pt-4">
@@ -660,7 +746,10 @@ export default function CadastroUsuario() {
                 className="flex-1 bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
               >
                 <Save className="w-5 h-5 mr-2" />
-                {loading ? 'Cadastrando...' : 'Cadastrar Usuário'}
+                {loading 
+                  ? (isEditing ? 'Atualizando...' : 'Cadastrando...') 
+                  : (isEditing ? 'Atualizar Usuário' : 'Cadastrar Usuário')
+                }
               </button>
               <button
                 type="button"

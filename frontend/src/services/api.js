@@ -96,10 +96,25 @@ export const bancoHorasService = {
   getHistorico: (params) => api.get('/banco-horas/historico/', { params }),
 };
 
-// Equipes Service
+// Usuarios Service
+export const usuariosService = {
+  listar: (params) => api.get('/usuarios/', { params }),
+  criar: (data) => api.post('/usuarios/', data),
+  editar: (id, data) => api.put(`/usuarios/${id}/`, data),
+  deletar: (id) => api.delete(`/usuarios/${id}/`),
+  obter: (id) => api.get(`/usuarios/${id}/`),
+  alterarSenha: (id, data) => api.put(`/usuarios/${id}/alterar-senha/`, data),
+};
+
+// Equipes Service (expandido)
 export const equipesService = {
   getMinhaEquipe: () => api.get('/equipes/minha-equipe/'),
   getPontosEquipe: (id, params) => api.get(`/equipes/${id}/pontos/`, { params }),
+  listar: (params) => api.get('/equipes/', { params }),
+  criar: (data) => api.post('/equipes/', data),
+  editar: (id, data) => api.put(`/equipes/${id}/`, data),
+  deletar: (id) => api.delete(`/equipes/${id}/`),
+  obter: (id) => api.get(`/equipes/${id}/`),
 };
 
 // Cargos Service

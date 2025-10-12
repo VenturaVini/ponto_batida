@@ -83,17 +83,17 @@ export default function Dashboard() {
             </span>
           </button>
 
-          {/* Botão de Cadastro - Apenas para ADMIN */}
+          {/* Botão de Cadastros - Apenas para ADMIN */}
           {user?.tipo === 'ADMIN' && (
             <button
-              onClick={() => navigate('/cadastro-usuario')}
+              onClick={() => navigate('/cadastros')}
               className="bg-white rounded-xl shadow p-6 hover:shadow-lg transition flex flex-col items-center justify-center space-y-3 border-2 border-primary-200"
             >
               <div className="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center">
                 <UserPlus className="w-8 h-8 text-white" />
               </div>
               <span className="text-sm font-medium text-primary-700">
-                Cadastrar Usuário
+                Cadastros
               </span>
             </button>
           )}

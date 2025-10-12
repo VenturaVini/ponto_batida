@@ -9,6 +9,10 @@ import EspelhoPonto from './pages/EspelhoPonto';
 import GestorDashboard from './pages/GestorDashboard';
 import CadastroUsuario from './pages/CadastroUsuario';
 import AlterarSenha from './pages/AlterarSenha';
+import Cadastros from './pages/Cadastros';
+import GerenciarUsuarios from './pages/GerenciarUsuarios';
+import GerenciarCargos from './pages/GerenciarCargos';
+import GerenciarEquipes from './pages/GerenciarEquipes';
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -67,6 +71,54 @@ const AppRoutes = () => {
         element={
           <PrivateRoute>
             <CadastroUsuario />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/cadastros"
+        element={
+          <PrivateRoute>
+            <Cadastros />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/cadastros/usuarios"
+        element={
+          <PrivateRoute>
+            <GerenciarUsuarios />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/cadastros/usuario/novo"
+        element={
+          <PrivateRoute>
+            <CadastroUsuario />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/cadastros/usuario/editar/:id"
+        element={
+          <PrivateRoute>
+            <CadastroUsuario />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/cadastros/cargos"
+        element={
+          <PrivateRoute>
+            <GerenciarCargos />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/cadastros/equipes"
+        element={
+          <PrivateRoute>
+            <GerenciarEquipes />
           </PrivateRoute>
         }
       />
