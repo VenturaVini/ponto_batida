@@ -1,134 +1,264 @@
-# Sistema de Controle de Ponto Eletrônico 🕐
+# Sistema de Controle de Ponto Eletrônico 🕐# Sistema de Controle de Ponto Eletrônico 🕐
 
-Sistema completo de gestão de ponto eletrônico com hierarquia de usuários, banco de horas e interface mobile-first.
 
-## 🚀 Stack Tecnológica
 
-- **Backend**: Django 5.0 + Django REST Framework
-- **Frontend**: React + Vite + Tailwind CSS
-- **Banco de Dados**: PostgreSQL 15
-- **Autenticação**: JWT (Simple JWT)
+Sistema completo de gestão de ponto eletrônico com hierarquia de usuários, banco de horas, interface mobile-first e visualização em mapas.Sistema completo de gestão de ponto eletrônico com hierarquia de usuários, banco de horas e interface mobile-first.
+
+
+
+## 🚀 Stack Tecnológica## 🚀 Stack Tecnológica
+
+
+
+- **Backend**: Django 5.0 + Django REST Framework- **Backend**: Django 5.0 + Django REST Framework
+
+- **Frontend**: React + Vite + Tailwind CSS + React Leaflet- **Frontend**: React + Vite + Tailwind CSS
+
+- **Banco de Dados**: PostgreSQL 15- **Banco de Dados**: PostgreSQL 15
+
+- **Autenticação**: JWT (Simple JWT)- **Autenticação**: JWT (Simple JWT)
+
+- **Mapas**: OpenStreetMap + Leaflet- **Containerização**: Docker + Docker Compose
+
 - **Containerização**: Docker + Docker Compose
 
 ## 📋 Funcionalidades
 
+## 📋 Funcionalidades Principais
+
 ### Hierarquia de Usuários
-- **Admin**: Cadastra gestores e funcionários, define equipes
-- **Gestor**: Gerencia sua equipe, aprova abonos, edita pontos
-- **Funcionário**: Registra pontos, visualiza histórico, solicita abonos
+
+### 👥 Sistema de Gestão Completo- **Admin**: Cadastra gestores e funcionários, define equipes
+
+- **Cadastros Unificados**: Interface centralizada para gerenciar usuários, cargos e equipes- **Gestor**: Gerencia sua equipe, aprova abonos, edita pontos
+
+- **Estatísticas em Tempo Real**: Dashboard com métricas atualizadas automaticamente- **Funcionário**: Registra pontos, visualiza histórico, solicita abonos
+
+- **CRUD Completo**: Criar, editar, visualizar e excluir registros com interface intuitiva
 
 ### Regras de Negócio
-- Jornada seg-sex: 8h trabalho + 1h almoço
-- Jornada sábado: 4h trabalho + 15min almoço
-- Intervalo mínimo entre batidas: 10 minutos
-- Cálculo automático de banco de horas
-- Tratamento inteligente de 1 a 5+ batidas
 
-## 🐳 Como Rodar com Docker
+### 🗺️ Geolocalização e Mapas- Jornada seg-sex: 8h trabalho + 1h almoço
 
-### Pré-requisitos
-- Docker Desktop instalado
+- **Localização Precisa**: Captura de coordenadas com alta precisão (15 casas decimais)- Jornada sábado: 4h trabalho + 15min almoço
+
+- **Visualização em Mapa**: Interface interativa mostrando localização em tempo real- Intervalo mínimo entre batidas: 10 minutos
+
+- **Endereços Automáticos**: Geocodificação reversa para mostrar endereços legíveis- Cálculo automático de banco de horas
+
+- **Toggle de Localização**: Ativar/desativar geolocalização conforme necessário- Tratamento inteligente de 1 a 5+ batidas
+
+
+
+### 🏢 Hierarquia de Usuários## 🐳 Como Rodar com Docker
+
+- **Admin**: Cadastra gestores e funcionários, define equipes, acesso total ao sistema
+
+- **Gestor**: Gerencia sua equipe, aprova abonos, edita pontos, visualiza relatórios### Pré-requisitos
+
+- **Funcionário**: Registra pontos, visualiza histórico, solicita abonos- Docker Desktop instalado
+
 - Git
 
-### Instalação Rápida (Zero Configuração!)
+### ⏰ Regras de Negócio
 
-1. **Clone o repositório**
-```bash
+- **Jornada Flexível**: Seg-sex (8h + 1h almoço) / Sábado (4h + 15min almoço)### Instalação Rápida (Zero Configuração!)
+
+- **Controle Inteligente**: Intervalo mínimo entre batidas (10 minutos)
+
+- **Banco de Horas**: Cálculo automático de saldo de horas1. **Clone o repositório**
+
+- **Batidas Flexíveis**: Tratamento inteligente de 1 a 5+ batidas por dia```bash
+
 git clone <seu-repo>
-cd sistema_batida
+
+## 🐳 Início Rápidocd sistema_batida
+
 ```
 
-2. **Inicie os containers**
-```bash
+### Pré-requisitos
+
+- Docker Desktop instalado2. **Inicie os containers**
+
+- Git```bash
+
 docker-compose up --build
-```
 
-**Pronto!** 🎉 O sistema está funcionando com:
-- ✅ Banco de dados criado automaticamente
-- ✅ Migrações aplicadas
-- ✅ Usuários de teste criados
+### Instalação (Zero Configuração!)```
+
+
+
+```bash**Pronto!** 🎉 O sistema está funcionando com:
+
+# 1. Clone o repositório- ✅ Banco de dados criado automaticamente
+
+git clone <seu-repo>- ✅ Migrações aplicadas
+
+cd ponto_batida- ✅ Usuários de teste criados
+
 - ✅ Dados de exemplo populados
 
-3. **Acesse as aplicações**
-- Frontend: http://localhost:3007
-- Backend API: http://localhost:8007
-- Admin Django: http://localhost:8007/admin
+# 2. Inicie os containers
 
-> **Nota:** Na primeira execução, o backend aguarda o PostgreSQL ficar pronto, aplica as migrações e popula os dados automaticamente. Isso pode levar ~30 segundos.
+docker-compose up --build3. **Acesse as aplicações**
+
+```- Frontend: http://localhost:3007
+
+- Backend API: http://localhost:8007
+
+**Pronto!** 🎉 O sistema estará disponível em:- Admin Django: http://localhost:8007/admin
+
+- **Frontend**: http://localhost:3007
+
+- **Backend API**: http://localhost:8007> **Nota:** Na primeira execução, o backend aguarda o PostgreSQL ficar pronto, aplica as migrações e popula os dados automaticamente. Isso pode levar ~30 segundos.
+
+- **Banco de Dados**: localhost:5433
 
 ### Comandos Úteis
 
+## 👤 Usuários de Teste
+
 **Parar os containers:**
-```bash
-docker-compose down
-```
 
-**Ver logs:**
-```bash
+| Usuário | Senha | Perfil | Descrição |```bash
+
+|---------|--------|--------|-----------|docker-compose down
+
+| `admin` | `admin123` | Admin | Acesso completo ao sistema |```
+
+| `gestor1` | `admin123` | Gestor | Gerencia Equipe de Desenvolvimento |
+
+| `func1` | `admin123` | Funcionário | Desenvolvedor Frontend |**Ver logs:**
+
+| `func2` | `admin123` | Funcionário | Desenvolvedor Backend |```bash
+
 docker-compose logs -f backend
-docker-compose logs -f frontend
+
+## 🎯 Principais Diferenciaisdocker-compose logs -f frontend
+
 ```
 
-**Acessar o container do backend:**
-```bash
-docker exec -it batida_backend sh
+### 📱 Interface Mobile-First
+
+- Design responsivo otimizado para celulares**Acessar o container do backend:**
+
+- Touch-friendly com botões grandes```bash
+
+- Layout adaptativo para diferentes telasdocker exec -it batida_backend sh
+
 ```
 
-**Recriar banco de dados do zero:**
-```bash
-docker-compose down -v  # Remove volumes e containers
-docker-compose up --build  # Recria tudo automaticamente
+### 🗺️ Geolocalização Avançada
+
+- Mapa interativo na interface de ponto**Recriar banco de dados do zero:**
+
+- Precisão de até 1 metro```bash
+
+- Integração com OpenStreetMapdocker-compose down -v  # Remove volumes e containers
+
+- Endereços automáticos via Nominatimdocker-compose up --build  # Recria tudo automaticamente
+
 ```
 
-**Rodar comandos manualmente (se necessário):**
-```bash
-docker exec batida_backend python manage.py migrate
-docker exec batida_backend python manage.py seed_cargos
+### 📊 Dashboard Inteligente
+
+- Estatísticas em tempo real**Rodar comandos manualmente (se necessário):**
+
+- Métricas de usuários, cargos e equipes```bash
+
+- Interface unificada de cadastrosdocker exec batida_backend python manage.py migrate
+
+- Busca e filtros avançadosdocker exec batida_backend python manage.py seed_cargos
+
 docker exec batida_backend python manage.py seed_data
-```
 
-## 🎨 Design
+### 🔧 Sistema Robusto```
 
-**Paleta de Cores:**
+- Tratamento de erros abrangente
+
+- Logs detalhados para debugging## 🎨 Design
+
+- Validações de backend e frontend
+
+- API RESTful bem documentada**Paleta de Cores:**
+
 - Verde escuro: `#064E3B`
-- Verde médio: `#047857`
+
+## 📚 Documentação Completa- Verde médio: `#047857`
+
 - Verde claro: `#10B981`
-- Cinza: `#6B7280`
+
+Toda a documentação técnica está organizada na pasta `docs/`:- Cinza: `#6B7280`
+
 - Branco/Fundo: `#FFFFFF` / `#F9FAFB`
 
-## 📱 Telas Principais
+- 📖 [**Guia de Início Rápido**](docs/GUIA_INICIO_RAPIDO.md) - Como usar o sistema passo a passo
 
-1. **Login** - Autenticação com opção "Lembrar usuário"
+- 🏗️ [**Arquitetura**](docs/ARQUITETURA.md) - Documentação técnica detalhada## 📱 Telas Principais
+
+- 🛠️ [**Comandos Úteis**](docs/COMANDOS_UTEIS.md) - Docker, Django, debugging e mais
+
+- 📊 [**Relatório de Testes**](docs/RELATORIO_TESTES.md) - Status de todos os endpoints da API1. **Login** - Autenticação com opção "Lembrar usuário"
+
 2. **Dashboard** - Saldo de horas e atalhos rápidos
-3. **Bater Ponto** - Interface grande com histórico do dia
+
+## 🚀 Atualizações Recentes3. **Bater Ponto** - Interface grande com histórico do dia
+
 4. **Espelho de Ponto** - Visualização mensal de batidas
-5. **Gestão de Equipe** - Dashboard para gestores
 
-## 🔌 API Endpoints
+### ✨ V2.0 - Sistema de Gestão Completo5. **Gestão de Equipe** - Dashboard para gestores
 
-### Autenticação
+- ✅ Interface unificada de cadastros (usuários, cargos, equipes)
+
+- ✅ Dashboard com estatísticas em tempo real## 🔌 API Endpoints
+
+- ✅ Sistema CRUD completo com modais
+
+- ✅ Busca e filtros avançados### Autenticação
+
 - `POST /api/auth/login/` - Login
-- `POST /api/auth/refresh/` - Refresh token
-- `POST /api/auth/logout/` - Logout
 
-### Usuários
-- `GET /api/usuarios/` - Listar usuários
+### 🗺️ V2.1 - Geolocalização e Mapas- `POST /api/auth/refresh/` - Refresh token
+
+- ✅ Precisão de coordenadas aumentada (18 dígitos, 15 decimais)- `POST /api/auth/logout/` - Logout
+
+- ✅ Mapa interativo na interface de ponto
+
+- ✅ Visualização em tempo real da localização### Usuários
+
+- ✅ Toggle para ativar/desativar geolocalização- `GET /api/usuarios/` - Listar usuários
+
 - `POST /api/usuarios/` - Criar usuário
-- `GET /api/usuarios/{id}/` - Detalhes do usuário
+
+## 🤝 Contribuindo- `GET /api/usuarios/{id}/` - Detalhes do usuário
+
 - `POST /api/usuarios/{id}/alterar-senha/` - Alterar senha
 
-### Pontos
-- `POST /api/pontos/bater/` - Registrar ponto
-- `GET /api/pontos/hoje/` - Batidas de hoje
-- `GET /api/pontos/historico/` - Histórico (filtro mês/ano)
+1. Fork o projeto
+
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)### Pontos
+
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)- `POST /api/pontos/bater/` - Registrar ponto
+
+4. Push para a branch (`git push origin feature/AmazingFeature`)- `GET /api/pontos/hoje/` - Batidas de hoje
+
+5. Abra um Pull Request- `GET /api/pontos/historico/` - Histórico (filtro mês/ano)
+
 - `PUT /api/pontos/{id}/editar/` - Editar ponto (gestor)
 
+## 📝 Licença
+
 ### Banco de Horas
-- `GET /api/banco-horas/saldo/` - Saldo atual
+
+Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.- `GET /api/banco-horas/saldo/` - Saldo atual
+
 - `GET /api/banco-horas/historico/` - Detalhamento mensal
 
+---
+
 ### Equipes
-- `GET /api/equipes/minha-equipe/` - Equipe do gestor
+
+⭐ **Deixe uma estrela se este projeto foi útil para você!**- `GET /api/equipes/minha-equipe/` - Equipe do gestor
 - `GET /api/equipes/{id}/pontos/` - Pontos da equipe
 
 ### Abonos

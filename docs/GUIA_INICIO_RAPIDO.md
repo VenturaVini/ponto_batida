@@ -81,8 +81,11 @@ Não precisa rodar **NENHUM** comando adicional. Tudo já está funcionando! �
 
 3. **Bater Ponto**
    - Clique em "Bater ponto"
-   - **Ativar/Desativar Localização**: Use o toggle para habilitar captura de localização (padrão: desativado)
-   - Quando ativado, o sistema captura coordenadas GPS e converte para endereço legível
+   - **🗺️ Geolocalização e Mapa**: 
+     - Use o toggle para ativar/desativar localização
+     - Quando ativado, veja sua localização em tempo real no mapa interativo
+     - Endereço convertido automaticamente via GPS
+     - Precisão de até 1 metro nas coordenadas
    - Veja suas batidas do dia em tempo real
    - Intervalo mínimo: 10 minutos entre batidas
 
@@ -112,14 +115,22 @@ Não precisa rodar **NENHUM** comando adicional. Tudo já está funcionando! �
    - Visualize saldo de horas
    - Acesse todas as funcionalidades
 
-3. **Cadastrar Usuário**
-   - Clique no botão "Cadastrar Usuário" no Dashboard (exclusivo para ADMIN)
+3. **📊 Sistema de Gestão Unificado (NOVO)**
+   - **Central de Cadastros**: Dashboard com estatísticas em tempo real
+     - Métricas de usuários, cargos e equipes
+     - Acesso rápido às interfaces de gerenciamento
+   - **Gerenciar Usuários**: CRUD completo com busca e filtros
+   - **Gerenciar Cargos**: Administração de hierarquia e salários
+   - **Gerenciar Equipes**: Criação e edição de equipes
+   - **Modais Responsivos**: Interfaces unificadas para criar/editar
+
+4. **Cadastrar Usuário (Método Antigo)**
+   - Clique no botão "Cadastrar Usuário" no Dashboard
    - Preencha: username, senha, nome, CPF, matrícula, email
    - Selecione tipo (ADMIN/GESTOR/FUNCIONARIO)
    - Defina equipe e jornada semanal
-   - Sistema cria usuário com senha padrão: `admin123`
 
-4. **Admin Django**
+5. **Admin Django**
    - Acesse http://localhost:8007/admin para gerenciamento completo
 
 ## 🔌 Testando a API

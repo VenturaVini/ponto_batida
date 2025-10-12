@@ -16,6 +16,31 @@ docker exec -it batida_backend python manage.py seed_data
 # Login: func1 / admin123
 ```
 
+## 🗺️ Dependências de Mapa (V2.1)
+
+### Instalação Manual (se necessário)
+
+```bash
+# Entrar no container do frontend
+docker exec -it batida_frontend sh
+
+# Instalar dependências do mapa
+npm install react-leaflet@4.2.1 leaflet
+
+# Sair do container
+exit
+
+# Reconstruir container para aplicar mudanças
+docker-compose build --no-cache frontend
+docker-compose up -d
+```
+
+### Bibliotecas Incluídas
+- **react-leaflet@4.2.1**: Componentes React para Leaflet
+- **leaflet**: Biblioteca de mapas interativos
+- **OpenStreetMap**: Tiles de mapa gratuitos
+- **Nominatim**: Geocodificação reversa
+
 ## 🐳 Docker
 
 ### Gerenciamento de Containers

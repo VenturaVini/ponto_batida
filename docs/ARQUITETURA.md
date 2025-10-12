@@ -6,10 +6,16 @@
 ┌─────────────────────────────────────────────────────────────┐
 │                         FRONTEND                            │
 │              React + Vite + Tailwind CSS                    │
+│                React Leaflet + OpenStreetMap                │
 │                    Porta: 3007                              │
 │                                                             │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐  │
 │  │  Login   │  │Dashboard │  │  Ponto   │  │ Espelho  │  │
+│  └──────────┘  └──────────┘  └──────────┘  └──────────┘  │
+│                                                             │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐  │
+│  │Cadastros │  │ Usuários │  │ Cargos   │  │ Equipes  │  │
+│  │(Central) │  │(Gerenc.) │  │(Gerenc.) │  │(Gerenc.) │  │
 │  └──────────┘  └──────────┘  └──────────┘  └──────────┘  │
 │                                                             │
 │  ┌──────────────────────────────────────────────────┐     │
@@ -17,7 +23,16 @@
 │  └──────────────────────────────────────────────────┘     │
 │                                                             │
 │  ┌──────────────────────────────────────────────────┐     │
-│  │        Services (API calls com Axios)            │     │
+│  │   Services (API calls com Axios) + Geolocation   │     │
+│  │   - usuariosService  - cargosService             │     │
+│  │   - equipesService   - pontosService             │     │
+│  │   - getCurrentPosition + Nominatim Geocoding     │     │
+│  └──────────────────────────────────────────────────┘     │
+│                                                             │
+│  ┌──────────────────────────────────────────────────┐     │
+│  │         Components (Reutilizáveis)               │     │
+│  │   - Layout        - MapComponent                 │     │
+│  │   - Modals        - Forms                        │     │
 │  └──────────────────────────────────────────────────┘     │
 └─────────────────────────────────────────────────────────────┘
                             │
@@ -79,6 +94,49 @@
 │  - pontos_solicitacaoabono                                  │
 │  - banco_horas_bancohoras                                   │
 └─────────────────────────────────────────────────────────────┘
+
+## 🆕 Funcionalidades Implementadas (V2.0+)
+
+### 📊 Sistema de Gestão Unificado
+
+#### Central de Cadastros (`pages/Cadastros.jsx`)
+- **Dashboard Principal**: Interface centralizada com estatísticas em tempo real
+- **Cards de Métricas**: Total de usuários, cargos, equipes e últimas atualizações
+- **Navegação Rápida**: Acesso direto às interfaces de gerenciamento
+- **Carregamento Assíncrono**: Dados carregados independentemente com tratamento de erro
+
+#### Interfaces de Gerenciamento
+- **GerenciarUsuarios.jsx**: CRUD completo de usuários com filtros e busca
+- **GerenciarCargos.jsx**: Gestão de cargos hierárquicos 
+- **GerenciarEquipes.jsx**: Administração de equipes e membros
+- **Modais Unificados**: Create/Edit em interfaces modais responsivas
+
+### 🗺️ Sistema de Geolocalização
+
+#### Precisão Aprimorada
+- **Coordenadas**: Precisão de 18 dígitos (15 decimais) ~1 metro
+- **Campos de Banco**: `DecimalField(max_digits=18, decimal_places=15)`
+- **Validação**: Frontend e backend sincronizados
+
+#### Interface de Mapa (`components/MapComponent.jsx`)
+- **React Leaflet**: Integração com OpenStreetMap
+- **Mapa Interativo**: Zoom, pan, markers customizados
+- **Popup Informativo**: Endereço + coordenadas precisas
+- **Responsivo**: Adapta-se a diferentes telas
+
+#### Geocodificação Inteligente
+- **Nominatim API**: Geocodificação reversa gratuita
+- **Endereços Legíveis**: Rua, número, bairro, cidade
+- **Fallback**: Coordenadas quando endereço indisponível
+- **Cache**: Evita chamadas desnecessárias
+
+### 🎯 Melhorias na Interface
+
+#### Layout Responsivo (`pages/BaterPonto.jsx`)
+- **Grid Adaptativo**: 1 coluna (mobile) / 2 colunas (desktop)
+- **Painel de Mapa**: Exibido apenas quando localização ativada
+- **Toggle Inteligente**: Ativa/desativa geolocalização + mapa
+- **Estados Sincronizados**: Coordenadas, endereço e mapa em sincronia
 ```
 
 ## 🗂️ Estrutura de Diretórios
